@@ -1,11 +1,13 @@
 # gtt-watch
 
+gtt-watch shows Linux users on AMD APUs how much system RAM a process uses as GPU memory (GTT).
+It can send a desktop notification when usage exceeds a set limit.
+
 On AMD APUs (Ryzen with integrated graphics) the GPU has only a small dedicated memory carve-out.
 Everything beyond it is GTT memory taken from system RAM. When gnome-shell leaks GPU buffers, it can
-quietly hold gigabytes this way, and the only fix is to log out and back in. gtt-watch shows how much
-GTT memory a process holds and warns above a limit.
+quietly hold gigabytes this way, and the only fix is to log out and back in.
 
-It reads `drm-memory-gtt` from `/proc/<pid>/fdinfo`, which needs no root, and counts every DRM client
+gtt-watch reads `drm-memory-gtt` from `/proc/<pid>/fdinfo`, which needs no root, and counts every DRM client
 once, even when it has several files open. The amdgpu driver publishes these numbers on current
 kernels.
 
